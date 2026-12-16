@@ -6,6 +6,7 @@ Every pull request merged into `dev` is listed here, newest first. New changes g
 
 ### Security
 
+- Web lockfile: `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f, critical on Windows), `minimatch` 11.0.13 (GHSA-3924-r96c-gp9w) and `semver` 6.3.2 (GHSA-rfgr-cjwv-66j6). All are development tooling; the built site is unchanged.
 - `.trivyignore`: the Caddy `x/net` finding (CVE-2026-78661) stays accepted until 2027-01-23, because 2.11.9 is still the latest Caddy release and none ships `x/net` 0.62 yet.
 - The web lint tools (`eslint` 10.15.0 and `typescript-eslint` 8.74.0) now use `minimatch` 11.0.1 or later, which fixes a denial of service in glob matching (GHSA-g3hv-75wg-m249). Only development tooling used it; the built site is unchanged.
 - `.trivyignore`: the Go `crypto/x509` finding in Caddy (CVE-2026-111943) is no longer accepted, since the rebuilt `caddy:2.11-alpine` image ships a fixed Go. The `x/net` finding stays accepted until 2026-12-23, because no Caddy release ships the fix yet; its note now says the `templates` directive only parses our own `index.html`.
