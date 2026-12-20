@@ -2,14 +2,20 @@
 
 Every pull request merged into `dev` is listed here, newest first. New changes go under `[Unreleased]`, and they get a version number only when a release is cut. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The [guide](#guide-how-to-read-and-update-this-file) at the end explains how the version numbers work and how to add an entry.
 
-## [Unreleased]
+## [1.1.1] - 2026-12-20
 
 ### Security
 
 - Web lockfile: `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f, critical on Windows), `minimatch` 11.0.13 (GHSA-3924-r96c-gp9w) and `semver` 6.3.2 (GHSA-rfgr-cjwv-66j6). All are development tooling; the built site is unchanged.
 - Web image: Caddy 2.11.9 is rebuilt with `xcaddy` on the current Go 1.27, `golang.org/x/net` 0.64.0 and `klauspost/compress` 1.20.2, which fixes eight high findings in the official binary (Go standard library, `x/net` and `zstd`). The `x/net` exception (CVE-2026-78661) leaves `.trivyignore`, since 0.64.0 includes its fix. The build stage goes once a Caddy release ships these versions.
 - The web lint tools (`eslint` 10.15.0 and `typescript-eslint` 8.74.0) now use `minimatch` 11.0.1 or later, which fixes a denial of service in glob matching (GHSA-g3hv-75wg-m249). Only development tooling used it; the built site is unchanged.
-- `.trivyignore`: the Go `crypto/x509` finding in Caddy (CVE-2026-111943) is no longer accepted, since the rebuilt `caddy:2.11-alpine` image ships a fixed Go. The `x/net` finding stays accepted until 2026-12-23, because no Caddy release ships the fix yet; its note now says the `templates` directive only parses our own `index.html`.
+- `.trivyignore`: the Go `crypto/x509` finding in Caddy (CVE-2026-111943) is no longer accepted, since the rebuilt `caddy:2.11-alpine` image ships a fixed Go.
+
+### Changed
+
+- API: `fastapi` may go up to 0.168 (was below 0.151), `httpx2` up to 2.16 (tests only) and `python-multipart` goes from 0.0.33 to 0.0.34, a patch release (Dependabot #117, #118, #116).
+- Web: 17 minor and patch updates, among them `vite` 8.4.2 (fixes a critical advisory in its development server), `react-router` 8.5.4, `@tanstack/react-query` 5.108.7, `eslint` 10.17.0 and `@playwright/test` 1.66.0 (Dependabot #123). `jsdom`, used only by the unit tests, goes from 30.1.3 to 31.3.0 (Dependabot #107).
+- Workflows: `anthropics/claude-code-action` goes from 1.0.268 to 1.0.298, `actions/setup-node` from 7.1.0 to 7.2.0 and `github/codeql-action` from 4.39.3 to 4.39.6 (Dependabot #104, #120).
 
 ## [1.1.0] - 2026-11-14
 
